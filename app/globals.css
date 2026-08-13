@@ -681,7 +681,7 @@ button {
 
 .cuisine {
   position: relative;
-  height: 300svh;
+  height: 420svh;
   background: #080807;
 }
 
@@ -1203,7 +1203,7 @@ button {
 
   .cuisine {
     display: block;
-    height: 270svh;
+    height: 360svh;
   }
 
   .cuisine__media-layer {
