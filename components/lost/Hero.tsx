@@ -25,7 +25,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
           transition={{ duration: reduceMotion ? 0 : 1.1, delay: reduceMotion ? 0 : 1.05, ease: [0.22, 1, 0.36, 1] }}
         >
-          GET LOST.
+          LOST.
         </motion.h1>
         <div className="hero__bottom">
           <p className="hero__descriptor">Steak · Seafood · Sushi</p>
