@@ -727,6 +727,7 @@ button {
 }
 
 .cuisine__word {
+  grid-area: 1 / 1;
   width: 100%;
   text-align: right;
 }
