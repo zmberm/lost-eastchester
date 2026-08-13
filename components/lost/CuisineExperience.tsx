@@ -12,10 +12,10 @@ const chapters = [
 ];
 
 const chapterThresholds = {
-  steakToSeafood: 0.34,
-  seafoodToSteak: 0.3,
-  seafoodToSushi: 0.67,
-  sushiToSeafood: 0.63,
+  steakToSeafood: 0.36,
+  seafoodToSteak: 0.32,
+  seafoodToSushi: 0.7,
+  sushiToSeafood: 0.66,
 };
 
 function resolveActiveChapter(progress: number, current: number) {
