@@ -11,6 +11,31 @@ const chapters = [
   { title: "SUSHI", asset: siteConfig.media.sushi },
 ];
 
+const chapterThresholds = {
+  steakToSeafood: 0.34,
+  seafoodToSteak: 0.3,
+  seafoodToSushi: 0.67,
+  sushiToSeafood: 0.63,
+};
+
+function resolveActiveChapter(progress: number, current: number) {
+  if (current === 0) {
+    if (progress >= chapterThresholds.seafoodToSushi) return 2;
+    if (progress >= chapterThresholds.steakToSeafood) return 1;
+    return 0;
+  }
+
+  if (current === 1) {
+    if (progress <= chapterThresholds.seafoodToSteak) return 0;
+    if (progress >= chapterThresholds.seafoodToSushi) return 2;
+    return 1;
+  }
+
+  if (progress <= chapterThresholds.seafoodToSteak) return 0;
+  if (progress <= chapterThresholds.sushiToSeafood) return 1;
+  return 2;
+}
+
 export function CuisineExperience() {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -18,8 +43,7 @@ export function CuisineExperience() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
-    const next = Math.min(2, Math.floor(value * 3));
-    if (next !== active) setActive(next);
+    setActive((current) => resolveActiveChapter(value, current));
   });
 
   return (
@@ -40,14 +64,14 @@ export function CuisineExperience() {
           <div className="cuisine__shade" />
           <div className="cuisine__header"><span className="section-label">The cuisine</span></div>
           <div className="cuisine__words">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="sync">
               <motion.div
                 key={chapters[active].title}
                 className="cuisine__word"
                 initial={reduceMotion ? false : { opacity: 0, y: 35 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -25 }}
-                transition={{ duration: reduceMotion ? 0 : 0.55 }}
+                transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
               >
                 <h2 className="display">{chapters[active].title}</h2>
               </motion.div>
@@ -60,18 +84,7 @@ export function CuisineExperience() {
           </div>
         </div>
       </section>
-      <section className="cuisine-mobile" id="dining-mobile" aria-label="Dining at LOST">
-        <div className="cuisine-mobile__intro"><span className="section-label">Steak · Seafood · Sushi</span></div>
-        {chapters.map((chapter, index) => (
-          <article className="cuisine-mobile__chapter" key={chapter.title}>
-            <div className="cuisine-mobile__media"><MediaFrame asset={chapter.asset} /></div>
-            <div className="cuisine-mobile__copy">
-              <h2 className="display">{chapter.title}</h2>
-              <span>0{index + 1}</span>
-            </div>
-          </article>
-        ))}
-      </section>
     </div>
   );
 }
+
