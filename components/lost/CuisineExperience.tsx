@@ -68,9 +68,9 @@ export function CuisineExperience() {
               <motion.div
                 key={chapters[active].title}
                 className="cuisine__word"
-                initial={reduceMotion ? false : { opacity: 0, y: 35 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -25 }}
+                initial={reduceMotion ? false : { opacity: 0, filter: "blur(4px)" }}
+                animate={{ opacity: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, filter: "blur(3px)" }}
                 transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
               >
                 <h2 className="display">{chapters[active].title}</h2>
