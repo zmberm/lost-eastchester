@@ -681,7 +681,7 @@ button {
 
 .cuisine {
   position: relative;
-  height: 175svh;
+  height: 300svh;
   background: #080807;
 }
 
@@ -757,10 +757,6 @@ button {
 .cuisine__dot--active {
   width: 3.2rem;
   background: var(--ivory);
-}
-
-.cuisine-mobile {
-  display: none;
 }
 
 .night {
@@ -1206,43 +1202,49 @@ button {
   }
 
   .cuisine {
-    display: none;
-  }
-
-  .cuisine-mobile {
     display: block;
-    background: #080807;
+    height: 270svh;
   }
 
-  .cuisine-mobile__intro {
-    padding: 5.8rem 1.25rem 2rem;
+  .cuisine__media-layer {
+    inset: clamp(5.8rem, 12svh, 7.2rem) 0 auto;
+    height: clamp(20rem, 52svh, 32rem);
   }
 
-  .cuisine-mobile__chapter {
-    padding-bottom: 1.5rem;
+  .cuisine__shade {
+    background:
+      linear-gradient(180deg, rgba(8, 8, 7, 0.42) 0%, transparent 28%, transparent 56%, #080807 77%, #080807 100%),
+      linear-gradient(90deg, rgba(8, 8, 7, 0.14), transparent 55%);
   }
 
-  .cuisine-mobile__media {
-    height: clamp(20rem, 48svh, 31rem);
+  .cuisine__header {
+    top: 5.8rem;
+    left: 1.25rem;
   }
 
-  .cuisine-mobile__copy {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 1.25rem 2.5rem;
+  .cuisine__words {
+    top: auto;
+    right: 1.25rem;
+    bottom: clamp(5rem, 10svh, 7rem);
+    left: 1.25rem;
+    width: auto;
   }
 
-  .cuisine-mobile__copy h2 {
+  .cuisine__word {
+    text-align: left;
+  }
+
+  .cuisine__word h2 {
     font-size: clamp(4rem, 18vw, 7rem);
   }
 
-  .cuisine-mobile__copy span {
-    padding-bottom: 0.8rem;
-    color: var(--muted);
-    font-size: 0.58rem;
-    letter-spacing: 0.2em;
+  .cuisine__index {
+    top: auto;
+    right: 1.25rem;
+    bottom: 2rem;
+    display: flex;
+    align-items: center;
+    transform: none;
   }
 
   .location {
@@ -1516,3 +1518,4 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
